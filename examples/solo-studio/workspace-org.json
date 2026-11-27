@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "organization": "Example Multi-Domain Studio",
+  "lifecycle": {
+    "archiveAfterCompletion": true,
+    "retentionDays": 365,
+    "automaticDeletion": false
+  },
+  "governance": {
+    "departmentHeadTitle": "Center",
+    "departmentWideRead": true,
+    "sectionPrimaryWriteScope": true,
+    "contextBudgetBytes": 12288,
+    "maxHops": 1,
+    "maxWakeChars": 2500,
+    "wakeProtocol": "pull-final",
+    "backupMode": "copy-only-no-purge"
+  },
+  "departments": [
+    {
+      "code": "executive",
+      "name": "Executive & Coordination Office",
+      "folder": "Executive",
+      "mandate": "Cross-department coordination, architectural decisions, policies, and incident retrospectives.",
+      "isolatedBackup": false,
+      "sections": ["Center", "Directives", "Briefs", "Decisions"]
+    },
+    {
+      "code": "product",
+      "name": "Product Engineering Department",
+      "folder": "Product",
+      "mandate": "Application backend, web frontend, mobile clients, and release verification.",
+      "isolatedBackup": false,
+      "sections": ["Center", "BackendAPI", "WebClient", "Mobile", "QA"]
+    },
+    {
+      "code": "infrastructure",
+      "name": "Infrastructure & Reliability Department",
+      "folder": "Infrastructure",
+      "mandate": "Cloud servers, edge networking, observability, and non-destructive backup verification.",
+      "isolatedBackup": false,
+      "sections": ["Center", "Servers", "Networking", "Backups"]
+    },
+    {
+      "code": "research",
+      "name": "Isolated Research Department",
+      "folder": "Research",
+      "mandate": "Sensitive experiments, benchmarks, and long-horizon writing with isolated backup storage.",
+      "isolatedBackup": true,
+      "sections": ["Center", "Experiments", "Benchmarks", "Writing"]
+    }
+  ]
+}

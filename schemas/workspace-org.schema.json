@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ZuyVladislav/ai-workspace-blueprint/schemas/workspace-org.schema.json",
+  "title": "AI Workspace Organization Schema",
+  "description": "Declarative blueprint for organizing heterogeneous multi-domain work across AI coding agents with write-scope isolation, context budgets, and non-destructive lifecycle rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "organization", "lifecycle", "governance", "departments"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["archiveAfterCompletion", "retentionDays", "automaticDeletion"],
+      "properties": {
+        "archiveAfterCompletion": { "type": "boolean" },
+        "retentionDays": { "type": "integer", "minimum": 30, "maximum": 3650 },
+        "automaticDeletion": { "type": "boolean", "const": false }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "departmentHeadTitle",
+        "departmentWideRead",
+        "sectionPrimaryWriteScope",
+        "contextBudgetBytes",
+        "maxHops",
+        "maxWakeChars",
+        "wakeProtocol",
+        "backupMode"
+      ],
+      "properties": {
+        "departmentHeadTitle": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "departmentWideRead": { "type": "boolean" },
+        "sectionPrimaryWriteScope": { "type": "boolean" },
+        "contextBudgetBytes": { "type": "integer", "minimum": 1024, "maximum": 65536 },
+        "maxHops": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "maxWakeChars": { "type": "integer", "minimum": 500, "maximum": 8000 },
+        "wakeProtocol": { "type": "string", "enum": ["pull-final", "queue-only"] },
+        "backupMode": { "type": "string", "enum": ["copy-only-no-purge"] }
+      }
+    },
+    "departments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name", "folder", "mandate", "sections"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,31}$" },
+          "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "folder": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$" },
+          "mandate": { "type": "string", "minLength": 5, "maxLength": 240 },
+          "isolatedBackup": { "type": "boolean", "default": false },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$" }
+          }
+        }
+      }
+    }
+  }
+}

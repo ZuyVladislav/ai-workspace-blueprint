@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-workspace-blueprint"
+version = "0.1.0"
+description = "Department-based workspace organization, context budgets, and fail-closed agent governance for multi-domain AI workflows"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "Vladislav Zyuzin" }]
+keywords = [
+    "ai-agents",
+    "workspace-governance",
+    "context-engineering",
+    "codex",
+    "claude-code",
+    "idempotency",
+    "blueprint",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+awb = "ai_workspace_blueprint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
