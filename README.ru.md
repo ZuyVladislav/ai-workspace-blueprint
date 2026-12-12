@@ -65,6 +65,20 @@ awb ledger claim --dir ./claims --session sess-1 --target tab-7 --intent publish
 
 Реализация `ActionLedger` на Node.js без зависимостей лежит в [`patterns/action-ledger.mjs`](patterns/action-ledger.mjs).
 
+### 5. Глобальный fail-closed `pre-push` страховщик для ИИ-агентов
+
+В [`patterns/git-hooks/`](patterns/git-hooks/) лежит лёгкий глобальный Git-хук без внешних зависимостей: он запрещает ИИ-агентам удалять или делать `force-push` в `main`/`master` в любом репозитории и блокирует прямой `git push` в `main`/`master` на боевых проектах из `protected-repos.txt` (оставляя безопасный путь через ветку + Pull Request):
+
+```bash
+mkdir -p ~/.git-hooks
+cp patterns/git-hooks/pre-push patterns/git-hooks/pre_push_guard.py ~/.git-hooks/
+cp patterns/git-hooks/protected-repos.example.txt ~/.git-hooks/protected-repos.txt
+chmod +x ~/.git-hooks/pre-push ~/.git-hooks/pre_push_guard.py
+git config --global core.hooksPath ~/.git-hooks
+```
+
+Добавьте в `~/.git-hooks/protected-repos.txt` списки `owner/repo`, которые должны обновляться через PR. Для экстренного хотфикса предусмотрен явный флаг `ALLOW_MAIN_PUSH=1 git push origin main`.
+
 ---
 
 ## Честные выводы из практики

@@ -79,6 +79,20 @@ awb ledger claim --dir ./claims --session sess-1 --target tab-7 --intent publish
 
 A standalone Node.js implementation is also provided in [`patterns/action-ledger.mjs`](patterns/action-ledger.mjs).
 
+### 5. Enforce Fail-Closed `pre-push` Guard for AI Agents
+
+A zero-dependency global Git hook in [`patterns/git-hooks/`](patterns/git-hooks/) prevents autonomous coding agents from deleting or force-pushing `main`/`master` anywhere, and blocks direct pushes to `main`/`master` on production repositories (enforcing feature branches + Pull Requests):
+
+```bash
+mkdir -p ~/.git-hooks
+cp patterns/git-hooks/pre-push patterns/git-hooks/pre_push_guard.py ~/.git-hooks/
+cp patterns/git-hooks/protected-repos.example.txt ~/.git-hooks/protected-repos.txt
+chmod +x ~/.git-hooks/pre-push ~/.git-hooks/pre_push_guard.py
+git config --global core.hooksPath ~/.git-hooks
+```
+
+Edit `~/.git-hooks/protected-repos.txt` with `owner/repo` slugs requiring Pull Requests. For intentional emergency hotfixes, pass `ALLOW_MAIN_PUSH=1 git push origin main`.
+
 ---
 
 ## Honest Lessons Learned (When to Use — and When Not To)

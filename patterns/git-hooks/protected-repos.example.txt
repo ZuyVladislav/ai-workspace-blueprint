@@ -1,0 +1,9 @@
+# Copy this file to `protected-repos.txt` in your global Git hooks folder
+# and add `owner/repo` slugs (case-insensitive) where direct pushes to
+# main/master should be blocked by default in favor of Pull Requests.
+#
+# Emergency hotfix override:
+#   ALLOW_MAIN_PUSH=1 git push origin main
+
+acme/web-prod
+org/billing-api
